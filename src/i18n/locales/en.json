@@ -3,8 +3,7 @@
   "header": {
     "name": "Luigi Gargioni",
     "title": "Researcher & Computer Engineer",
-    "quote": "It is the duty of machines and those who design them to understand people.",
-    "quoteAuthor": "Don Norman",
+    "tagline": "I design intelligent technologies that people can actually use.",
     "contactBtn": "Contacts"
   },
   "nav": {
@@ -12,12 +11,21 @@
   },
   "about": {
     "title": "Who I am",
-    "lead": "I design intelligent technologies that people can actually use.",
-    "body": "I am a researcher and computer engineer working on human-robot interaction and human-centred artificial intelligence, so that technology is a bridge, not a barrier."
+    "body": "I am a researcher and computer engineer working on human-robot interaction and human-centred artificial intelligence, so that technology is a bridge, not a barrier.",
+    "quote": "It is the duty of machines and those who design them to understand people.",
+    "quoteAuthor": "Don Norman"
   },
   "skills": {
     "title": "Skills",
+    "research": [
+      "Human-Computer Interaction",
+      "Human-Robot Interaction",
+      "End-User Development",
+      "Large Language Models",
+      "User studies"
+    ],
     "groups": {
+      "research": "Research areas",
       "ai": "AI & Robotics",
       "web": "Web & Software"
     }
@@ -29,7 +37,7 @@
     "title": "Education"
   },
   "services": {
-    "title": "Services"
+    "title": "Available for"
   },
   "contacts": {
     "title": "Contacts"

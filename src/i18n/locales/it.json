@@ -3,8 +3,7 @@
   "header": {
     "name": "Luigi Gargioni",
     "title": "Ricercatore & Ingegnere Informatico",
-    "quote": "It is the duty of machines and those who design them to understand people.",
-    "quoteAuthor": "Don Norman",
+    "tagline": "Progetto tecnologie intelligenti che le persone possano davvero usare.",
     "contactBtn": "Contatti"
   },
   "nav": {
@@ -12,12 +11,21 @@
   },
   "about": {
     "title": "Mi presento",
-    "lead": "Progetto tecnologie intelligenti che le persone possano davvero usare.",
-    "body": "Sono un ricercatore e ingegnere informatico: mi occupo di interazione uomo-robot e di intelligenza artificiale centrata sull’uomo, perché la tecnologia sia un ponte e non un ostacolo."
+    "body": "Sono un ricercatore e ingegnere informatico: mi occupo di interazione uomo-robot e di intelligenza artificiale centrata sull’uomo, perché la tecnologia sia un ponte e non un ostacolo.",
+    "quote": "It is the duty of machines and those who design them to understand people.",
+    "quoteAuthor": "Don Norman"
   },
   "skills": {
     "title": "Competenze",
+    "research": [
+      "Interazione uomo-macchina",
+      "Interazione uomo-robot",
+      "End-User Development",
+      "Large Language Models",
+      "Studi con utenti"
+    ],
     "groups": {
+      "research": "Ambiti di ricerca",
       "ai": "AI e Robotica",
       "web": "Web e Software"
     }
@@ -29,7 +37,7 @@
     "title": "Formazione"
   },
   "services": {
-    "title": "Servizi"
+    "title": "Disponibile per"
   },
   "contacts": {
     "title": "Contatti"

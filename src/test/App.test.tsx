@@ -48,11 +48,18 @@ describe('App', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Luigi Gargioni' }),
     ).toBeInTheDocument()
-    expect(screen.getByText('01 — Who I am')).toBeInTheDocument()
-    expect(screen.getByText('02 — Skills')).toBeInTheDocument()
-    expect(screen.getByText('03 — Experience')).toBeInTheDocument()
+    // numbered as in the top bar, where the home is 01; experience and
+    // education share a section
+    expect(screen.getByText('02 — Who I am')).toBeInTheDocument()
+    expect(screen.getByText('03 — Skills')).toBeInTheDocument()
+    expect(screen.getByText('04 — Experience')).toBeInTheDocument()
     expect(screen.getByText('04 — Education')).toBeInTheDocument()
     expect(screen.getByText('05 — Contacts')).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'I design intelligent technologies that people can actually use.',
+      ),
+    ).toBeInTheDocument()
     expect(screen.getByText('— Don Norman')).toBeInTheDocument()
     expect(document.title).toBe(
       'Luigi Gargioni | Researcher & Computer Engineer',
@@ -85,8 +92,8 @@ describe('App', () => {
   it('renders in Italian', async () => {
     await renderIn('it')
 
-    expect(screen.getByText('01 — Mi presento')).toBeInTheDocument()
-    expect(screen.getByText('03 — Esperienze')).toBeInTheDocument()
+    expect(screen.getByText('02 — Mi presento')).toBeInTheDocument()
+    expect(screen.getByText('04 — Esperienze')).toBeInTheDocument()
     expect(screen.getByText('Libero Professionista')).toBeInTheDocument()
     expect(document.documentElement.lang).toBe('it')
   })
@@ -104,12 +111,12 @@ describe('App', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'IT' }))
     })
-    expect(screen.getByText('02 — Competenze')).toBeInTheDocument()
+    expect(screen.getByText('03 — Competenze')).toBeInTheDocument()
 
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'EN' }))
     })
-    expect(screen.getByText('02 — Skills')).toBeInTheDocument()
+    expect(screen.getByText('03 — Skills')).toBeInTheDocument()
   })
 
   it('reveals a panel only once it enters the viewport', async () => {
@@ -160,6 +167,27 @@ describe('App', () => {
     expect(scrollIntoView.mock.instances[1]).toBe(
       document.getElementById('contacts'),
     )
+  })
+
+  it('lists research areas before the tools, and what I am available for', async () => {
+    await renderIn('en')
+
+    const titles = Array.from(
+      document.querySelectorAll('#skills .skill-group-title'),
+    ).map((title) => title.textContent)
+    expect(titles).toEqual([
+      'Research areas',
+      'AI & Robotics',
+      'Web & Software',
+    ])
+    // research areas are only named, tools come with their logo
+    expect(
+      screen.getByText('Human-Robot Interaction').querySelector('img'),
+    ).toBeNull()
+    expect(screen.getByText('ROS 2').querySelector('img')).not.toBeNull()
+
+    expect(screen.getByText('Available for')).toBeInTheDocument()
+    expect(screen.getByText('AI Integration')).toBeInTheDocument()
   })
 
   it('links e-mail, address and profiles', async () => {

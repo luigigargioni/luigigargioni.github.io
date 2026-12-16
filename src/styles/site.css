@@ -238,33 +238,34 @@
   -webkit-text-stroke: 2px var(--g);
   text-shadow: 0 0 60px rgba(63, 195, 55, 0.35);
 }
-.hero-quote {
-  max-width: 440px;
-  margin-top: clamp(44px, 5.2vw, 84px);
-  font-size: 18px;
-  font-style: italic;
-  color: var(--mute);
+.hero-tagline {
+  max-width: 560px;
+  margin-top: clamp(36px, 4.4vw, 68px);
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
 }
 
 /* about */
-.lead {
-  font-size: clamp(24px, 2.5vw, 34px);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+.about-text {
+  font-size: clamp(19px, 1.55vw, 23px);
+  line-height: 1.6;
 }
-.body-text {
-  margin-top: 24px;
+.quote {
+  margin-top: 34px;
+  padding-left: 20px;
+  border-left: 2px solid var(--g);
   font-size: 17px;
-  line-height: 1.7;
+  font-style: italic;
   color: var(--mute);
 }
-
-.lead {
-  margin: 18px 0;
-}
-.body-text {
-  margin-top: 0;
+.quote cite {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-style: normal;
+  color: var(--g);
 }
 
 /* hero: foto, bottone, social */
@@ -508,6 +509,10 @@
   .section-dots {
     display: none;
   }
+  /* text scrolls right under the name here: hide it fully behind the bar */
+  .topbar {
+    background: linear-gradient(rgb(3, 6, 10) 72%, transparent);
+  }
   .journey-columns {
     grid-template-columns: 1fr;
   }
@@ -562,13 +567,4 @@
   border-color: var(--g);
   color: var(--g);
   transform: translateY(-3px);
-}
-
-/* citazione: autore */
-.hero-quote cite {
-  display: block;
-  margin-top: 6px;
-  font-size: 14px;
-  font-style: normal;
-  color: var(--g);
 }

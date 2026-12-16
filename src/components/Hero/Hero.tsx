@@ -32,10 +32,7 @@ export const Hero = ({
         <span>Luigi</span>
         <span className="hero-outline">Gargioni</span>
       </h1>
-      <blockquote className="hero-quote">
-        &ldquo;{portfolio.quote}&rdquo;
-        <cite>— {portfolio.quoteAuthor}</cite>
-      </blockquote>
+      <p className="hero-tagline">{portfolio.tagline}</p>
       <div className="hero-actions">
         <button className="button" onClick={onContactClick}>
           <FiSend /> {portfolio.contactButton}

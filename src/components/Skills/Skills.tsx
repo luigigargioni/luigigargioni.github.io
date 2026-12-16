@@ -7,7 +7,7 @@ type Props = { id: string; portfolio: Portfolio }
 export const Skills = ({ id, portfolio }: Props) => (
   <section id={id} className="site-section">
     <div className="panel reveal">
-      <h2 className="kicker">02 — {portfolio.skills.title}</h2>
+      <h2 className="kicker">03 — {portfolio.skills.title}</h2>
       {portfolio.skills.groups.map((group, groupIndex) => (
         <div className="skill-group" key={group.title}>
           <h3 className="skill-group-title">{group.title}</h3>
@@ -20,7 +20,7 @@ export const Skills = ({ id, portfolio }: Props) => (
                 animationDelay: `${(groupIndex * group.items.length + index) * 30}ms`,
               }}
             >
-              <img src={skill.icon} alt="" />
+              {skill.icon && <img src={skill.icon} alt="" />}
               {skill.name}
             </span>
           ))}

@@ -20,8 +20,16 @@ const DAMPING = 0.86
  * screen). On narrower ones the cloud shrinks with the text.
  */
 const DESIGN_HALF_WIDTH = 5.97
+/** On narrow screens the cloud is centred: half-width it must fit in. */
+const NARROW_HALF_WIDTH = 2.7
 /** Extra brightness of particles close to the cursor. */
 const GLOW = 1.4
+/** A click or a tap sends a shock wave: wider and stronger than the cursor. */
+const SHOCK_RADIUS = 2.6
+const SHOCK_FORCE = 1
+/** Slow spin of the shapes that are not `facing`, in radians per second. */
+const SPIN = 0.08
+const TAU = Math.PI * 2
 
 const smoothstep = (from: number, to: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - from) / (to - from)))
@@ -52,7 +60,8 @@ type Props = {
  *
  * The mouse acts on it in two ways: the whole cloud leans towards it, and the
  * particles close to the pointer are pushed away (and light up), then spring
- * back to their place.
+ * back to their place. A click or a tap sends a shock wave through it; on
+ * phones the cloud also leans as the device is tilted.
  *
  * If WebGL is not available it renders nothing and the page works without it.
  */
@@ -84,7 +93,7 @@ export const ParticleField = ({ sectionIds }: Props) => {
     const small = window.innerWidth < 900
     const count = small ? PARTICLE_COUNT_SMALL : PARTICLE_COUNT
     const shapes = buildShapes(count)
-    const positions = new Float32Array(shapes[0])
+    const positions = new Float32Array(shapes[0].points)
     // how far each particle has been pushed from its place, and its speed
     const displacement = new Float32Array(count * 3)
     const velocity = new Float32Array(count * 3)
@@ -137,16 +146,47 @@ export const ParticleField = ({ sectionIds }: Props) => {
     let pointerActive = false
     let mouseX = 0
     let mouseY = 0
-    const onPointerMove = (e: PointerEvent) => {
+    // a mouse has been seen: the device tilt is ignored
+    let hasMouse = false
+    // a click or tap to turn into a shock wave on the next frame
+    let shock = false
+    const aim = (e: PointerEvent) => {
       mouseX = e.clientX / window.innerWidth - 0.5
       mouseY = e.clientY / window.innerHeight - 0.5
       pointer.set(mouseX * 2, -mouseY * 2)
       pointerActive = true
+      hasMouse ||= e.pointerType === 'mouse'
+    }
+    const onPointerDown = (e: PointerEvent) => {
+      aim(e)
+      if (e.pointerType === 'mouse') shock = !reducedMotion
+    }
+    // a finger acts when lifted, as only then it is known to be a tap (a scroll
+    // ends with pointercancel); it does not hover, so nothing pushes afterwards
+    const onPointerUp = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') return
+      aim(e)
+      pointerActive = false
+      shock = !reducedMotion
+    }
+    const onPointerCancel = () => {
+      pointerActive = false
     }
     const onPointerLeave = () => {
       pointerActive = false
     }
-    window.addEventListener('pointermove', onPointerMove)
+    const onTilt = (e: DeviceOrientationEvent) => {
+      if (hasMouse || e.gamma === null || e.beta === null) return
+      const clamp = (value: number) => Math.min(0.5, Math.max(-0.5, value))
+      mouseX = clamp(e.gamma / 50)
+      // a phone is usually held tilted back by about 45 degrees
+      mouseY = clamp((e.beta - 45) / 50)
+    }
+    window.addEventListener('pointermove', aim)
+    window.addEventListener('pointerdown', onPointerDown)
+    window.addEventListener('pointerup', onPointerUp)
+    window.addEventListener('pointercancel', onPointerCancel)
+    window.addEventListener('deviceorientation', onTilt)
     document.documentElement.addEventListener('pointerleave', onPointerLeave)
 
     const raycaster = new THREE.Raycaster()
@@ -175,29 +215,48 @@ export const ParticleField = ({ sectionIds }: Props) => {
     let frameId = 0
     let leanX = 0
     let leanY = 0
+    let time = 0
+    let yaw = 0
+    // 1 while the shape keeps its front to the viewer, 0 while it spins
+    let facing = 0
     const clock = new THREE.Clock()
     const render = () => {
-      const time = reducedMotion ? 0 : clock.getElapsedTime()
+      const elapsed = reducedMotion ? 0 : Math.min(clock.getDelta(), 0.1)
+      time += elapsed
       const progress = Math.min(scrollProgress(), shapes.length - 1)
       const index = Math.min(Math.floor(progress), shapes.length - 2)
       const mix = progress - index
-      const from = shapes[index]
-      const to = shapes[index + 1]
+      const from = shapes[index].points
+      const to = shapes[index + 1].points
       // mid-transition the cloud swells slightly, as if it burst apart
       const burst = 1 + Math.sin(mix * Math.PI) * 0.35
+
+      // spinning shapes turn slowly; the others settle facing the viewer
+      const faceTarget =
+        Number(shapes[index].facing) * (1 - mix) +
+        Number(shapes[index + 1].facing) * mix
+      facing += (faceTarget - facing) * 0.08
+      yaw += (1 - facing) * SPIN * elapsed
+      yaw += (Math.round(yaw / TAU) * TAU - yaw) * 0.06 * facing
+      const sway = Math.sin(time * 0.5) * 0.16 * facing
 
       // whole cloud: lean towards the mouse, slide beside the text
       leanY += (mouseX * 0.6 - leanY) * 0.05
       leanX += (mouseY * 0.35 - leanX) * 0.05
-      points.rotation.y = time * 0.08 + leanY
-      points.rotation.x = 0.25 + leanX
+      points.rotation.y = yaw + sway + leanY
+      points.rotation.x = 0.25 - 0.2 * facing + leanX
       const offset =
         SHAPE_OFFSETS[index] +
         (SHAPE_OFFSETS[index + 1] - SHAPE_OFFSETS[index]) * mix
-      const scale = narrow ? 1 : Math.min(1, halfWidth / DESIGN_HALF_WIDTH)
+      const scale = Math.min(
+        1,
+        halfWidth / (narrow ? NARROW_HALF_WIDTH : DESIGN_HALF_WIDTH),
+      )
       points.scale.setScalar(scale)
       points.position.x = narrow ? 0 : offset * scale
-      material.opacity = narrow ? 0.45 : 0.9
+      // on narrow screens it is behind the text: the figures, denser than the
+      // sphere, are dimmed more
+      material.opacity = narrow ? 0.45 - 0.2 * facing : 0.9
 
       // the mouse ray, in the cloud's own coordinates
       points.updateMatrixWorld()
@@ -206,6 +265,10 @@ export const ParticleField = ({ sectionIds }: Props) => {
         .copy(raycaster.ray)
         .applyMatrix4(toLocal.copy(points.matrixWorld).invert())
       const { origin: o, direction: d } = ray
+
+      const reach = shock ? SHOCK_RADIUS : CURSOR_RADIUS
+      const force = shock ? SHOCK_FORCE : CURSOR_FORCE
+      const pushing = pointerActive || shock
 
       for (let k = 0; k < count * 3; k += 3) {
         const wobble = Math.sin(time * 0.9 + k * 0.01) * 0.05
@@ -216,7 +279,7 @@ export const ParticleField = ({ sectionIds }: Props) => {
 
         // push away from the ray, along the shortest line to it
         let glow = 0
-        if (pointerActive) {
+        if (pushing) {
           const px = x + displacement[k] - o.x
           const py = y + displacement[k + 1] - o.y
           const pz = z + displacement[k + 2] - o.z
@@ -225,9 +288,9 @@ export const ParticleField = ({ sectionIds }: Props) => {
           const ay = py - d.y * along
           const az = pz - d.z * along
           const distance = Math.sqrt(ax * ax + ay * ay + az * az) + 1e-6
-          if (distance < CURSOR_RADIUS) {
-            const strength = 1 - distance / CURSOR_RADIUS
-            const push = (strength * strength * CURSOR_FORCE) / distance
+          if (distance < reach) {
+            const strength = 1 - distance / reach
+            const push = (strength * strength * force) / distance
             velocity[k] += ax * push
             velocity[k + 1] += ay * push
             velocity[k + 2] += az * push
@@ -256,6 +319,7 @@ export const ParticleField = ({ sectionIds }: Props) => {
             colors[k + 2]) *
           0.15
       }
+      shock = false
       geometry.attributes.position.needsUpdate = true
       geometry.attributes.color.needsUpdate = true
 
@@ -267,7 +331,11 @@ export const ParticleField = ({ sectionIds }: Props) => {
     return () => {
       cancelAnimationFrame(frameId)
       window.removeEventListener('resize', resize)
-      window.removeEventListener('pointermove', onPointerMove)
+      window.removeEventListener('pointermove', aim)
+      window.removeEventListener('pointerdown', onPointerDown)
+      window.removeEventListener('pointerup', onPointerUp)
+      window.removeEventListener('pointercancel', onPointerCancel)
+      window.removeEventListener('deviceorientation', onTilt)
       document.documentElement.removeEventListener(
         'pointerleave',
         onPointerLeave,

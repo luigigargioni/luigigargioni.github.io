@@ -11,7 +11,7 @@ export const Journey = ({ id, portfolio }: Props) => (
     <div className="panel reveal">
       <div className="journey-columns">
         <div>
-          <h2 className="kicker">03 — {portfolio.experience.title}</h2>
+          <h2 className="kicker">04 — {portfolio.experience.title}</h2>
           <Timeline items={portfolio.experience.items} />
         </div>
         <div>

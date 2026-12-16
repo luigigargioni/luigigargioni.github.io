@@ -79,13 +79,10 @@ export const experienceDataEN: ExperienceType[] = [
     startYear: '04/2026',
     endYear: 'Present',
     description: (
-      <>
-        <p>Research Fellow for the month of 04/2026 only</p>
-        <p>
-          Developing conversational interfaces using Generative AI and Machine
-          Learning for screening and training systems
-        </p>
-      </>
+      <p>
+        Developing conversational interfaces using Generative AI and Machine
+        Learning for screening and training systems
+      </p>
     ),
   },
 ]
@@ -155,13 +152,10 @@ export const experienceDataIT: ExperienceType[] = [
     startYear: '04/2026',
     endYear: 'Attuale',
     description: (
-      <>
-        <p>Assegnista di Ricerca per il solo mese di 04/2026</p>
-        <p>
-          Sviluppo di interfacce conversazionali utilizzando AI Generative e
-          Machine Learning per sistemi di screening e addestramento
-        </p>
-      </>
+      <p>
+        Sviluppo di interfacce conversazionali utilizzando AI Generative e
+        Machine Learning per sistemi di screening e addestramento
+      </p>
     ),
   },
 ]

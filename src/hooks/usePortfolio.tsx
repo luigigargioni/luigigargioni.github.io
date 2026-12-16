@@ -14,7 +14,7 @@ import { contactsDataEN, contactsDataIT } from 'data/contactsData'
 import { educationDataEN, educationDataIT } from 'data/educationData'
 import { experienceDataEN, experienceDataIT } from 'data/experienceData'
 import { servicesDataEN, servicesDataIT } from 'data/servicesData'
-import { skillsAIRobotics, skillsWebSoftware } from 'data/skillsData'
+import { Skill, skillsAIRobotics, skillsWebSoftware } from 'data/skillsData'
 import { socialsData } from 'data/socialsData'
 
 export type TimelineEntry = {
@@ -78,18 +78,24 @@ export const usePortfolio = () => {
     profile,
     name: t('header.name'),
     role: t('header.title'),
-    quote: t('header.quote'),
-    quoteAuthor: t('header.quoteAuthor'),
+    tagline: t('header.tagline'),
     contactButton: t('header.contactBtn'),
     home: t('nav.home'),
     about: {
       title: t('about.title'),
-      lead: t('about.lead'),
       body: t('about.body'),
+      quote: t('about.quote'),
+      quoteAuthor: t('about.quoteAuthor'),
     },
     skills: {
       title: t('skills.title'),
       groups: [
+        {
+          title: t('skills.groups.research'),
+          items: (
+            t('skills.research', { returnObjects: true }) as string[]
+          ).map((name): Skill => ({ name })),
+        },
         { title: t('skills.groups.ai'), items: skillsAIRobotics },
         { title: t('skills.groups.web'), items: skillsWebSoftware },
       ],
