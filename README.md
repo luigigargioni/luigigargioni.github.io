@@ -55,6 +55,7 @@ A Husky pre-commit hook runs `pretty`, `lint`, `checktypes`, `test` and `build`.
 | Experience | `src/data/experienceData.tsx` |
 | Education | `src/data/educationData.tsx` |
 | Skills (two groups, name and icon) | `src/data/skillsData.ts`, icons in `src/assets/skills/` |
+| Selected research (a few papers) | `src/data/researchData.ts` |
 | Services | `src/data/servicesData.tsx` |
 | E-mail and city | `src/data/contactsData.ts` |
 | Profile links (LinkedIn, Scholar, ...) | `src/data/socialsData.ts` |

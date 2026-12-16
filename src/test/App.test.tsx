@@ -52,9 +52,9 @@ describe('App', () => {
     // education share a section
     expect(screen.getByText('02 — Who I am')).toBeInTheDocument()
     expect(screen.getByText('03 — Skills')).toBeInTheDocument()
-    expect(screen.getByText('04 — Experience')).toBeInTheDocument()
-    expect(screen.getByText('04 — Education')).toBeInTheDocument()
-    expect(screen.getByText('05 — Contacts')).toBeInTheDocument()
+    expect(screen.getByText('05 — Experience')).toBeInTheDocument()
+    expect(screen.getByText('05 — Education')).toBeInTheDocument()
+    expect(screen.getByText('06 — Contacts')).toBeInTheDocument()
     expect(
       screen.getByText(
         'I design intelligent technologies that people can actually use.',
@@ -93,7 +93,7 @@ describe('App', () => {
     await renderIn('it')
 
     expect(screen.getByText('02 — Mi presento')).toBeInTheDocument()
-    expect(screen.getByText('04 — Esperienze')).toBeInTheDocument()
+    expect(screen.getByText('05 — Esperienze')).toBeInTheDocument()
     expect(screen.getByText('Libero Professionista')).toBeInTheDocument()
     expect(document.documentElement.lang).toBe('it')
   })
@@ -190,6 +190,31 @@ describe('App', () => {
     expect(screen.getByText('AI Integration')).toBeInTheDocument()
   })
 
+  it('introduces the selected papers and links them, in both languages', async () => {
+    await renderIn('en')
+
+    expect(screen.getByText('04 — Selected research')).toBeInTheDocument()
+    expect(document.querySelectorAll('#research .paper')).toHaveLength(3)
+    expect(
+      screen.getByRole('link', { name: /digital twin-enabled/ }),
+    ).toHaveAttribute('href', 'https://doi.org/10.1007/s11370-026-00758-7')
+    expect(
+      screen.getByText(
+        'Intelligent Service Robotics, 2026 · with D. Fogli, E. M. Nava',
+      ),
+    ).toBeInTheDocument()
+    // single author
+    expect(screen.getByText('Array, 2026')).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: 'All publications' }),
+    ).toHaveAttribute('href', expect.stringContaining('scholar.google.com'))
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'IT' }))
+    })
+    expect(screen.getByText(/senza saper programmare/)).toBeInTheDocument()
+  })
+
   it('links e-mail, address and profiles', async () => {
     await renderIn('en')
 
@@ -204,10 +229,15 @@ describe('App', () => {
     expect(screen.queryByRole('link', { name: 'ResearchGate' })).toBeNull()
     expect(screen.queryByRole('link', { name: 'ORCID' })).toBeNull()
     expect(screen.queryByRole('link', { name: 'Stack Overflow' })).toBeNull()
-    // experience and education are plain text, without links
+    // experience and education are plain text, except for the PhD thesis
     expect(
       screen.getByText('University of Milano-Bicocca').closest('a'),
     ).toBeNull()
-    expect(document.querySelector('#journey a')).toBeNull()
+    const journeyLinks = document.querySelectorAll('#journey a')
+    expect(journeyLinks).toHaveLength(1)
+    expect(journeyLinks[0]).toHaveAttribute(
+      'href',
+      'https://hdl.handle.net/11379/653126',
+    )
   })
 })

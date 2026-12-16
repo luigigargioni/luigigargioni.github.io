@@ -30,6 +30,11 @@
       "web": "Web e Software"
     }
   },
+  "research": {
+    "title": "Ricerca in evidenza",
+    "with": "con",
+    "all": "Tutte le pubblicazioni"
+  },
   "experience": {
     "title": "Esperienze"
   },

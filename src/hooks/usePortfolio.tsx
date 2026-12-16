@@ -13,6 +13,7 @@ import profile from 'assets/jpg/profile.jpg'
 import { contactsDataEN, contactsDataIT } from 'data/contactsData'
 import { educationDataEN, educationDataIT } from 'data/educationData'
 import { experienceDataEN, experienceDataIT } from 'data/experienceData'
+import { researchData } from 'data/researchData'
 import { servicesDataEN, servicesDataIT } from 'data/servicesData'
 import { Skill, skillsAIRobotics, skillsWebSoftware } from 'data/skillsData'
 import { socialsData } from 'data/socialsData'
@@ -99,6 +100,21 @@ export const usePortfolio = () => {
         { title: t('skills.groups.ai'), items: skillsAIRobotics },
         { title: t('skills.groups.web'), items: skillsWebSoftware },
       ],
+    },
+    research: {
+      title: t('research.title'),
+      items: researchData.map((paper) => ({
+        title: paper.title,
+        url: paper.url,
+        summary: italian ? paper.summaryIT : paper.summaryEN,
+        source:
+          `${paper.journal}, ${paper.year}` +
+          (paper.coauthors
+            ? ` · ${t('research.with')} ${paper.coauthors}`
+            : ''),
+      })),
+      all: t('research.all'),
+      allUrl: socialsData.scholar,
     },
     experience: { title: t('experience.title'), items: experience },
     education: { title: t('education.title'), items: education },

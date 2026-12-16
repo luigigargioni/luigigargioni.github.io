@@ -5,6 +5,7 @@ import {
   Contacts,
   Hero,
   Journey,
+  Research,
   SectionDots,
   Skills,
   TopBar,
@@ -23,7 +24,14 @@ const ParticleField = lazy(() =>
 )
 
 // Page order. The particle cloud takes one shape per section.
-const SECTION_IDS = ['home', 'about', 'skills', 'journey', 'contacts']
+const SECTION_IDS = [
+  'home',
+  'about',
+  'skills',
+  'research',
+  'journey',
+  'contacts',
+]
 const CONTACTS_INDEX = SECTION_IDS.length - 1
 
 export const App = () => {
@@ -84,6 +92,7 @@ export const App = () => {
     portfolio.home,
     portfolio.about.title,
     portfolio.skills.title,
+    portfolio.research.title,
     `${portfolio.experience.title} · ${portfolio.education.title}`,
     portfolio.contacts.title,
   ]
@@ -125,8 +134,9 @@ export const App = () => {
         />
         <About id={SECTION_IDS[1]} portfolio={portfolio} />
         <Skills id={SECTION_IDS[2]} portfolio={portfolio} />
-        <Journey id={SECTION_IDS[3]} portfolio={portfolio} />
-        <Contacts id={SECTION_IDS[4]} portfolio={portfolio} />
+        <Research id={SECTION_IDS[3]} portfolio={portfolio} />
+        <Journey id={SECTION_IDS[4]} portfolio={portfolio} />
+        <Contacts id={SECTION_IDS[5]} portfolio={portfolio} />
       </main>
     </div>
   )

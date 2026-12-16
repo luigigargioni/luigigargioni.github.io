@@ -14,6 +14,8 @@ export type EducationType = {
   description: JSX.Element
 }
 
+const PHD_THESIS_URL = 'https://hdl.handle.net/11379/653126'
+
 export const educationDataEN: EducationType[] = [
   {
     id: 1,
@@ -70,8 +72,12 @@ export const educationDataEN: EducationType[] = [
     endYear: '01/2026',
     description: (
       <p>
-        Thesis: &quot;Human-Robot Collaboration in Healthcare: New Programming
-        and Interaction Techniques&quot;
+        Thesis: &quot;
+        <a href={PHD_THESIS_URL} target="_blank" rel="noreferrer">
+          Human-Robot Collaboration in Healthcare: New Programming and
+          Interaction Techniques
+        </a>
+        &quot;
       </p>
     ),
   },
@@ -138,8 +144,12 @@ export const educationDataIT: EducationType[] = [
     endYear: '01/2026',
     description: (
       <p>
-        Tesi: &quot;Human-Robot Collaboration in Healthcare: New Programming and
-        Interaction Techniques&quot;
+        Tesi: &quot;
+        <a href={PHD_THESIS_URL} target="_blank" rel="noreferrer">
+          Human-Robot Collaboration in Healthcare: New Programming and
+          Interaction Techniques
+        </a>
+        &quot;
       </p>
     ),
   },

@@ -4,7 +4,7 @@ export const PARTICLE_COUNT_SMALL = 4000
 const SPHERE_RADIUS = 2.0
 
 /** Horizontal offset of the cloud for each section, so it sits beside the text. */
-export const SHAPE_OFFSETS = [3.0, -3.0, 2.6, 0, 0]
+export const SHAPE_OFFSETS = [3.0, -3.0, 2.6, -3.2, 0, 0]
 
 type Point = [x: number, y: number, z: number]
 /** A weighted piece of a composed shape. */
@@ -166,6 +166,42 @@ const network = (n: number) => {
   )
 }
 
+/** An open book seen from the front: two curved pages with lines of text. */
+const book = (n: number) => {
+  const W = 2.2
+  const H = 1.45
+  // a point of the right or left page; u goes from the spine (0) to the edge (1)
+  const onPage = (u: number, y: number, side: number): Point => [
+    side * u * W,
+    y + Math.sin(Math.pow(u, 0.6) * Math.PI) * 0.38,
+    u * 0.7,
+  ]
+  const side = () => (rand() < 0.5 ? -1 : 1)
+  const LINES = 6
+  return compose(n, [
+    [16, () => onPage(rand(), H, side())],
+    [16, () => onPage(rand(), -H, side())],
+    // the pages underneath
+    [12, () => shift(onPage(rand(), -H, side()), 0, -0.16)],
+    [14, () => onPage(1, (rand() * 2 - 1) * H, side())],
+    [9, () => onPage(0, (rand() * 2 - 1) * H, 1)],
+    [10, () => onPage(rand(), (rand() * 2 - 1) * H, side())],
+    [
+      30,
+      () => {
+        const line = Math.floor(rand() * LINES)
+        // the last line of a paragraph is shorter
+        const length = line % 3 === 2 ? 0.4 : 0.7
+        const s = side()
+        const t = rand() * length
+        // text runs left to right: from the edge on the left page
+        const u = s > 0 ? 0.15 + t : 0.85 - t
+        return onPage(u, H * (0.72 - (line * 1.44) / (LINES - 1)), s)
+      },
+    ],
+  ])
+}
+
 /** A winding path that climbs from left to right, with a stop per milestone. */
 const path = (n: number) => {
   const STOPS = 9
@@ -246,13 +282,14 @@ export type SectionShape = {
 
 /**
  * One shape per page section, in order: a sphere, a person and a robot (who I
- * am), a network (skills), a climbing path (experience and education) and an
- * at sign (contacts).
+ * am), a network (skills), an open book (research), a climbing path (experience
+ * and education) and an at sign (contacts).
  */
 export const buildShapes = (n: number): SectionShape[] => [
   { points: sphere(n), facing: false },
   { points: personAndRobot(n), facing: true },
   { points: network(n), facing: true },
+  { points: book(n), facing: true },
   { points: path(n), facing: true },
   { points: textShape(n, '@', 4.6, 4.6), facing: true },
 ]

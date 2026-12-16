@@ -414,6 +414,48 @@
   object-fit: contain;
 }
 
+/* ricerca in evidenza */
+.paper + .paper {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.paper-summary {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.paper-title {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--g);
+}
+.paper-title:hover,
+.research-all:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.paper-title svg,
+.research-all svg {
+  vertical-align: -2px;
+}
+.paper-source {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.research-all {
+  display: inline-block;
+  margin-top: 28px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.research-all:hover {
+  color: var(--g);
+}
+
 /* esperienze + formazione */
 .journey-columns {
   display: grid;
@@ -462,6 +504,11 @@
 .site .timeline-place {
   font-size: 14px;
   color: var(--mute);
+}
+.site .timeline-item a {
+  text-decoration: underline;
+  text-decoration-color: var(--g);
+  text-underline-offset: 3px;
 }
 .site .timeline-item a:hover {
   color: var(--g);

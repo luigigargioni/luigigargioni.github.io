@@ -12,7 +12,7 @@ export const Contacts = ({ id, portfolio }: Props) => (
     className="site-section site-section--wide site-section--end"
   >
     <div className="panel reveal">
-      <h2 className="kicker">05 — {portfolio.contacts.title}</h2>
+      <h2 className="kicker">06 — {portfolio.contacts.title}</h2>
       <a className="contact-mail" href={`mailto:${portfolio.contacts.email}`}>
         {portfolio.contacts.email}
       </a>

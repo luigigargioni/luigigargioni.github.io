@@ -30,6 +30,11 @@
       "web": "Web & Software"
     }
   },
+  "research": {
+    "title": "Selected research",
+    "with": "with",
+    "all": "All publications"
+  },
   "experience": {
     "title": "Experience"
   },
