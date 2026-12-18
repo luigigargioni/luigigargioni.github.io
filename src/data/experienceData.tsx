@@ -80,8 +80,8 @@ export const experienceDataEN: ExperienceType[] = [
     endYear: 'Present',
     description: (
       <p>
-        Developing conversational interfaces using Generative AI and Machine
-        Learning for screening and training systems
+        Developing conversational interfaces using Generative AI for screening
+        and training systems
       </p>
     ),
   },
@@ -153,8 +153,8 @@ export const experienceDataIT: ExperienceType[] = [
     endYear: 'Attuale',
     description: (
       <p>
-        Sviluppo di interfacce conversazionali utilizzando AI Generative e
-        Machine Learning per sistemi di screening e addestramento
+        Sviluppo di interfacce conversazionali utilizzando AI Generative per
+        sistemi di screening e addestramento
       </p>
     ),
   },
