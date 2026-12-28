@@ -237,7 +237,7 @@ describe('App', () => {
     expect(journeyLinks).toHaveLength(1)
     expect(journeyLinks[0]).toHaveAttribute(
       'href',
-      'https://hdl.handle.net/11379/653126',
+      'https://tesidottorato.depositolegale.it/handle/20.500.14242/359706',
     )
   })
 })

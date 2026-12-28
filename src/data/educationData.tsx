@@ -14,7 +14,8 @@ export type EducationType = {
   description: JSX.Element
 }
 
-const PHD_THESIS_URL = 'https://hdl.handle.net/11379/653126'
+const PHD_THESIS_URL =
+  'https://tesidottorato.depositolegale.it/handle/20.500.14242/359706'
 
 export const educationDataEN: EducationType[] = [
   {
